@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight dependencies
+        run: pip install numpy pytest
+      - name: Run game logic tests (no pygame/gym/torch needed)
+        run: python -m pytest tests/test_snake_game.py -v
+
+  test-gym-env:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install full dependencies
+        run: pip install gymnasium numpy pytest
+      - name: Run Gym wrapper tests
+        run: python -m pytest tests/test_gym_env.py -v

@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# Trained models and training logs are large/regenerable - not committed
+models/*/
+!models/.gitkeep
+logs/
